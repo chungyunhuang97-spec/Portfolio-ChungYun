@@ -27,6 +27,7 @@ as $$
   select exists (select 1 from public.admin_users a where a.user_id = (select auth.uid()));
 $$;
 revoke all on function public.is_admin() from public;
+revoke execute on function public.is_admin() from anon;
 grant execute on function public.is_admin() to authenticated;
 
 -- 移除舊的寫入 / 後台讀取 policy（公開讀取的保留）
